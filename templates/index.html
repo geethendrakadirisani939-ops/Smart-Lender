@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Lender – AI-powered loan approval prediction system for banks and financial institutions. Get instant, data-driven loan decisions." />
+  <title>Smart Lender | AI Loan Approval System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ─── Background Orbs ─────────────────────────────── -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- ─── Top Navigation ──────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <i class="fas fa-landmark"></i>
+      </div>
+      <div>
+        <span class="brand-name">Smart<span class="brand-accent">Lender</span></span>
+        <span class="brand-tagline">AI Decision Engine</span>
+      </div>
+    </div>
+    <div class="nav-badges">
+      <span class="badge badge-ai"><i class="fas fa-brain"></i> AI Powered</span>
+      <span class="badge badge-secure"><i class="fas fa-shield-halved"></i> Secure</span>
+    </div>
+  </nav>
+
+  <!-- ─── Hero Section ─────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-chip">
+        <i class="fas fa-robot"></i>
+        Smart AI &nbsp;&middot;&nbsp; XGBoost Engine &nbsp;&middot;&nbsp; Real-Time Risk Analysis
+      </div>
+      <h1 class="hero-title">
+        Smarter Lending Decisions<br />
+        <span class="gradient-text">Driven by Machine Learning</span>
+      </h1>
+      <p class="hero-subtitle">
+        Smart Lender uses advanced AI to evaluate loan applications instantly.
+        Fill in the applicant's details below and get a data-driven approval
+        decision with a detailed confidence score — in under one second.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">96.6%</span>
+          <span class="stat-label">XGBoost Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4</span>
+          <span class="stat-label">ML Models Trained</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">11</span>
+          <span class="stat-label">Risk Factors Analysed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">614</span>
+          <span class="stat-label">Training Records</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Main Form ─────────────────────────────────────── -->
+  <main class="main-content">
+    <form id="loanForm" action="/predict" method="POST" novalidate>
+
+      <!-- ── Section 1: Personal Information ───────────── -->
+      <section class="form-card" id="section-personal">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div>
+            <h2 class="card-title">Personal Information</h2>
+            <p class="card-subtitle">Applicant's demographic details</p>
+          </div>
+          <div class="step-badge">Step 1 of 3</div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Gender -->
+          <div class="form-group">
+            <label for="Gender" class="form-label">
+              <i class="fas fa-venus-mars label-icon"></i>
+              Gender <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Gender" name="Gender" class="form-select" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Gender"></span>
+          </div>
+
+          <!-- Married -->
+          <div class="form-group">
+            <label for="Married" class="form-label">
+              <i class="fas fa-ring label-icon"></i>
+              Marital Status <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Married" name="Married" class="form-select" required>
+                <option value="" disabled selected>Select status</option>
+                <option value="Yes">Married</option>
+                <option value="No">Single / Unmarried</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Married"></span>
+          </div>
+
+          <!-- Dependents -->
+          <div class="form-group">
+            <label for="Dependents" class="form-label">
+              <i class="fas fa-people-group label-icon"></i>
+              Dependents <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Dependents" name="Dependents" class="form-select" required>
+                <option value="" disabled selected>Number of dependents</option>
+                <option value="0">0 – None</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3+">3 or more</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Dependents"></span>
+          </div>
+
+          <!-- Education -->
+          <div class="form-group">
+            <label for="Education" class="form-label">
+              <i class="fas fa-graduation-cap label-icon"></i>
+              Education Level <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Education" name="Education" class="form-select" required>
+                <option value="" disabled selected>Select education</option>
+                <option value="Graduate">Graduate</option>
+                <option value="Not Graduate">Not Graduate</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Education"></span>
+          </div>
+
+          <!-- Self Employed -->
+          <div class="form-group">
+            <label for="Self_Employed" class="form-label">
+              <i class="fas fa-briefcase label-icon"></i>
+              Employment Type <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Self_Employed" name="Self_Employed" class="form-select" required>
+                <option value="" disabled selected>Select employment</option>
+                <option value="No">Salaried / Employed</option>
+                <option value="Yes">Self Employed</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Self_Employed"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section 2: Financial Information ──────────── -->
+      <section class="form-card" id="section-financial">
+        <div class="card-header">
+          <div class="card-icon card-icon--green">
+            <i class="fas fa-indian-rupee-sign"></i>
+          </div>
+          <div>
+            <h2 class="card-title">Financial Information</h2>
+            <p class="card-subtitle">Monthly income and credit details</p>
+          </div>
+          <div class="step-badge">Step 2 of 3</div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Applicant Income -->
+          <div class="form-group">
+            <label for="ApplicantIncome" class="form-label">
+              <i class="fas fa-wallet label-icon"></i>
+              Applicant Monthly Income (₹) <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="ApplicantIncome" name="ApplicantIncome"
+                     class="form-input with-prefix" placeholder="e.g. 5000"
+                     min="0" max="100000" required />
+            </div>
+            <span class="input-hint">Enter monthly gross income in INR</span>
+            <span class="error-msg" id="err-ApplicantIncome"></span>
+          </div>
+
+          <!-- Co-applicant Income -->
+          <div class="form-group">
+            <label for="CoapplicantIncome" class="form-label">
+              <i class="fas fa-user-plus label-icon"></i>
+              Co-applicant Income (₹)
+            </label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="CoapplicantIncome" name="CoapplicantIncome"
+                     class="form-input with-prefix" placeholder="e.g. 2000"
+                     min="0" max="50000" value="0" />
+            </div>
+            <span class="input-hint">Enter 0 if no co-applicant</span>
+          </div>
+
+          <!-- Credit History -->
+          <div class="form-group">
+            <label for="Credit_History" class="form-label">
+              <i class="fas fa-credit-card label-icon"></i>
+              Credit History <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Credit_History" name="Credit_History" class="form-select" required>
+                <option value="" disabled selected>Select credit history</option>
+                <option value="1">✅ Good – All dues cleared (1)</option>
+                <option value="0">❌ Poor – Dues not cleared (0)</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Credit_History"></span>
+          </div>
+
+          <!-- Credit Score Visual -->
+          <div class="form-group">
+            <div class="credit-info-card" id="creditInfoCard">
+              <div class="credit-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="credit-text">
+                <strong>Credit History Impact</strong>
+                <p>Credit history is the <em>strongest predictor</em> of loan approval. A good credit record increases approval probability by up to <strong>65%</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section 3: Loan Details ────────────────────── -->
+      <section class="form-card" id="section-loan">
+        <div class="card-header">
+          <div class="card-icon card-icon--purple">
+            <i class="fas fa-file-contract"></i>
+          </div>
+          <div>
+            <h2 class="card-title">Loan Details</h2>
+            <p class="card-subtitle">Requested loan parameters</p>
+          </div>
+          <div class="step-badge">Step 3 of 3</div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Loan Amount -->
+          <div class="form-group">
+            <label for="LoanAmount" class="form-label">
+              <i class="fas fa-hand-holding-dollar label-icon"></i>
+              Loan Amount (₹K) <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="LoanAmount" name="LoanAmount"
+                     class="form-input" placeholder="e.g. 150"
+                     min="1" max="700" required />
+              <span class="input-suffix">× ₹1,000</span>
+            </div>
+            <span class="input-hint">Enter amount in thousands (e.g., 150 = ₹1,50,000)</span>
+            <span class="error-msg" id="err-LoanAmount"></span>
+          </div>
+
+          <!-- Loan Amount Term -->
+          <div class="form-group">
+            <label for="Loan_Amount_Term" class="form-label">
+              <i class="fas fa-calendar-days label-icon"></i>
+              Loan Term <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Loan_Amount_Term" name="Loan_Amount_Term" class="form-select" required>
+                <option value="" disabled selected>Select loan term</option>
+                <option value="12">12 months (1 year)</option>
+                <option value="36">36 months (3 years)</option>
+                <option value="60">60 months (5 years)</option>
+                <option value="84">84 months (7 years)</option>
+                <option value="120">120 months (10 years)</option>
+                <option value="180">180 months (15 years)</option>
+                <option value="240">240 months (20 years)</option>
+                <option value="300">300 months (25 years)</option>
+                <option value="360" selected>360 months (30 years)</option>
+                <option value="480">480 months (40 years)</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Loan_Amount_Term"></span>
+          </div>
+
+          <!-- Property Area -->
+          <div class="form-group">
+            <label for="Property_Area" class="form-label">
+              <i class="fas fa-map-location-dot label-icon"></i>
+              Property Area <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="Property_Area" name="Property_Area" class="form-select" required>
+                <option value="" disabled selected>Select property area</option>
+                <option value="Urban">Urban – City / Metro</option>
+                <option value="Semiurban">Semiurban – Tier 2 City</option>
+                <option value="Rural">Rural – Village / Town</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+            <span class="error-msg" id="err-Property_Area"></span>
+          </div>
+
+          <!-- EMI Calculator Widget -->
+          <div class="form-group">
+            <div class="emi-widget">
+              <div class="emi-header">
+                <i class="fas fa-calculator"></i> EMI Estimate
+              </div>
+              <div class="emi-body">
+                <div class="emi-row">
+                  <span>Monthly EMI</span>
+                  <span class="emi-value" id="emiValue">—</span>
+                </div>
+                <div class="emi-row">
+                  <span>Total Payable</span>
+                  <span class="emi-value" id="totalValue">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Submit Area ─────────────────────────────────── -->
+      <div class="submit-section">
+        <div class="submit-disclaimer">
+          <i class="fas fa-lock"></i>
+          Your data is processed securely and used only for this prediction.
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">
+            <i class="fas fa-robot"></i>
+            Analyze &amp; Predict
+          </span>
+          <span class="btn-loader hidden">
+            <span class="spinner"></span>
+            Processing…
+          </span>
+        </button>
+        <button type="reset" class="btn-reset" id="resetBtn">
+          <i class="fas fa-rotate-left"></i> Clear Form
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- ─── Info Cards ────────────────────────────────────── -->
+  <section class="info-section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Instant AI Decision</h3>
+        <p>Receive a complete loan approval or rejection decision in under one second — powered by our trained XGBoost gradient-boosted model.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon info-icon--green"><i class="fas fa-shield-halved"></i></div>
+        <h3>11-Factor Risk Analysis</h3>
+        <p>Our model analyses gender, income, credit history, employment, dependents, property area, and more to make a fair and accurate decision.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon info-icon--purple"><i class="fas fa-chart-pie"></i></div>
+        <h3>Confidence Score Report</h3>
+        <p>Every prediction includes an approval probability ring, a full confidence band rating, and a detailed applicant summary for transparency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <i class="fas fa-landmark"></i>
+      Smart<span class="brand-accent">Lender</span>
+    </div>
+    <p class="footer-text">
+      AI-Powered Loan Approval System &nbsp;&middot;&nbsp;
+      Built with XGBoost, Flask &amp; Scikit-Learn &nbsp;&middot;&nbsp;
+      IBM Cloud Deployment Ready
+    </p>
+    <p class="footer-disclaimer">
+      &#9888; For academic and demonstration purposes only. Not financial advice.
+    </p>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
